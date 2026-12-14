@@ -14,6 +14,11 @@ param(
 
 $ErrorActionPreference = "Stop"
 
+# PowerShell 7.5+ 默认把 ISO 日期转成本机 DateTime；保留契约原文，避免跨时区改写。
+if ((Get-Command ConvertFrom-Json).Parameters.ContainsKey("DateKind")) {
+    $PSDefaultParameterValues['ConvertFrom-Json:DateKind'] = "String"
+}
+
 function Get-ContractSchemaPath {
     param([string]$Name)
 

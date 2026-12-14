@@ -7,6 +7,10 @@ param(
 
 $ErrorActionPreference = "Stop"
 
+if ((Get-Command ConvertFrom-Json).Parameters.ContainsKey("DateKind")) {
+    $PSDefaultParameterValues['ConvertFrom-Json:DateKind'] = "String"
+}
+
 $workspaceRoot = [IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot))
 $tmpRoot = Join-Path $PSScriptRoot ".tmp"
 $skillRoot = if ($SkillRoot) {
