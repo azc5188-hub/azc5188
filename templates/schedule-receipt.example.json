@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0",
+  "episodeId": "2026-11-02_第4集",
+  "targetAccountId": "demo-account@finder",
+  "description": "示例标题\n示例钩子",
+  "effectiveTime": "2026-11-02 19:00:00",
+  "objectId": "export/example-object-id",
+  "verifiedAt": "2026-11-02T01:31:00+08:00",
+  "rawEvidence": "platform-evidence.example.json",
+  "rawEvidenceSha256": "0000000000000000000000000000000000000000000000000000000000000000"
+}

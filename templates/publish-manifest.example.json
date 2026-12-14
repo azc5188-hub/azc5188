@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1.0",
+  "episodeId": "2026-11-02_第4集",
+  "platform": "wechat_channels",
+  "targetAccountId": "demo-account@finder",
+  "scheduledAt": "2026-11-02T19:00:00+08:00",
+  "title": "发布标题",
+  "hook": "发布钩子",
+  "video": "C:\\short-video-workflow\\media\\2026-11-02_第4集\\成片.mp4",
+  "cover": "C:\\short-video-workflow\\media\\2026-11-02_第4集\\封面.jpg",
+  "copyFile": "C:\\short-video-workflow\\project\\发布清单\\2026-11-02_第4集_发布文案.txt",
+  "status": "ready"
+}

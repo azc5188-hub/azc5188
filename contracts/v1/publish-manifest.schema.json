@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://local.short-video/contracts/v1/publish-manifest.schema.json",
+  "title": "Publish Manifest",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "episodeId",
+    "platform",
+    "targetAccountId",
+    "scheduledAt",
+    "title",
+    "hook",
+    "video",
+    "cover",
+    "copyFile",
+    "status"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "episodeId": { "type": "string", "minLength": 1 },
+    "platform": { "const": "wechat_channels" },
+    "targetAccountId": { "type": "string", "minLength": 1 },
+    "scheduledAt": { "type": "string", "format": "date-time" },
+    "title": { "type": "string", "minLength": 1 },
+    "hook": { "type": "string", "minLength": 1 },
+    "video": { "type": "string", "minLength": 1 },
+    "cover": { "type": "string", "minLength": 1 },
+    "copyFile": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["draft", "ready", "scheduled", "paused", "failed"] },
+    "checkId": { "type": ["string", "null"] },
+    "platformStatus": { "type": ["string", "null"] },
+    "platformEffectiveTime": { "type": ["string", "null"] },
+    "platformObjectId": { "type": ["string", "null"] },
+    "platformSubmittedAt": { "type": ["string", "null"] }
+  },
+  "additionalProperties": false
+}

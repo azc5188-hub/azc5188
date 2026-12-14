@@ -1,0 +1,15 @@
+# Local test output
+tests/.tmp/
+
+# Generated packages and installation previews
+dist/
+staging/
+backups/
+
+# Local configuration and editor files
+*.local.json
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

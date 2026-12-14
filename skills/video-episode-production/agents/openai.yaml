@@ -1,0 +1,7 @@
+interface:
+  display_name: "短视频单集制作"
+  short_description: "完成单集脚本、分镜、配音、字幕、封面、成片和技术验收。"
+  default_prompt: "使用 $video-episode-production 制作指定单集，并只推进到 verified。"
+
+policy:
+  allow_implicit_invocation: true

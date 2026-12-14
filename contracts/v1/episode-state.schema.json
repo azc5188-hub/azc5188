@@ -1,0 +1,101 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://local.short-video/contracts/v1/episode-state.schema.json",
+  "title": "Short Video Episode State",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "episodeId",
+    "date",
+    "episode",
+    "series",
+    "status",
+    "taskCard",
+    "sourceVideo",
+    "outputDir",
+    "artifacts",
+    "history",
+    "schedule",
+    "createdAt",
+    "updatedAt"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "episodeId": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}_第[1-9][0-9]*集$" },
+    "date": { "type": "string", "format": "date" },
+    "episode": { "type": "integer", "minimum": 1 },
+    "series": { "type": "string", "minLength": 1 },
+    "status": {
+      "enum": ["planned", "producing", "produced", "verified", "scheduling", "scheduled", "published", "paused", "failed", "blocked"]
+    },
+    "taskCard": { "type": "string", "minLength": 1 },
+    "sourceVideo": { "type": "string", "minLength": 1 },
+    "outputDir": { "type": "string", "minLength": 1 },
+    "artifacts": {
+      "type": "object",
+      "required": ["script", "storyboard", "voiceover", "subtitles", "video", "cover", "copyFile"],
+      "properties": {
+        "script": { "oneOf": [{ "$ref": "#/definitions/artifact" }, { "type": "null" }] },
+        "storyboard": { "oneOf": [{ "$ref": "#/definitions/artifact" }, { "type": "null" }] },
+        "voiceover": { "oneOf": [{ "$ref": "#/definitions/artifact" }, { "type": "null" }] },
+        "subtitles": { "oneOf": [{ "$ref": "#/definitions/artifact" }, { "type": "null" }] },
+        "video": { "oneOf": [{ "$ref": "#/definitions/artifact" }, { "type": "null" }] },
+        "cover": { "oneOf": [{ "$ref": "#/definitions/artifact" }, { "type": "null" }] },
+        "copyFile": { "oneOf": [{ "$ref": "#/definitions/artifact" }, { "type": "null" }] }
+      },
+      "additionalProperties": false
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["status", "at", "actor"],
+        "properties": {
+          "status": { "type": "string", "minLength": 1 },
+          "at": { "type": "string", "format": "date-time" },
+          "actor": {
+            "enum": ["topic-radar", "episode-production", "publish-check", "channel-publish", "user", "system"]
+          },
+          "note": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "schedule": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": { "enum": ["unsubmitted", "scheduling", "scheduled", "blocked", "failed"] },
+        "checkId": { "type": ["string", "null"] },
+        "queueFile": { "type": ["string", "null"] },
+        "queueSha256": { "type": ["string", "null"] },
+        "lockedFiles": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/artifact" }
+        },
+        "effectiveTime": { "type": ["string", "null"] },
+        "objectId": { "type": ["string", "null"] },
+        "submittedAt": { "type": ["string", "null"] },
+        "evidenceFile": { "type": ["string", "null"] },
+        "lastError": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "verificationFile": { "type": ["string", "null"] },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "updatedAt": { "type": "string", "format": "date-time" }
+  },
+  "definitions": {
+    "artifact": {
+      "type": "object",
+      "required": ["path", "sha256", "sizeBytes"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "sizeBytes": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

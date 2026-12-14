@@ -1,0 +1,7 @@
+interface:
+  display_name: "短视频选题雷达"
+  short_description: "采集公开趋势和评论证据，去重评分并写入统一选题库。"
+  default_prompt: "使用 $video-topic-radar 收集指定方向的公开趋势和评论，并把候选写入统一选题库。"
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,63 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://local.short-video/contracts/v1/technical-verification.schema.json",
+  "title": "Episode Technical Verification",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "generator",
+    "episodeId",
+    "verdict",
+    "checkedAt",
+    "probe",
+    "taskCard",
+    "artifacts"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "generator": { "const": "video-episode-production/tech-verify@1.0" },
+    "episodeId": { "type": "string", "minLength": 1 },
+    "verdict": { "const": "PASS" },
+    "checkedAt": { "type": "string", "format": "date-time" },
+    "probe": {
+      "type": "object",
+      "required": ["source", "duration", "width", "height", "fps"],
+      "properties": {
+        "source": { "enum": ["ffprobe", "ProbeJson"] },
+        "duration": { "type": "number", "exclusiveMinimum": 0 },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "fps": { "type": "number", "exclusiveMinimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "taskCard": { "$ref": "#/definitions/artifact" },
+    "artifacts": {
+      "type": "object",
+      "required": ["script", "storyboard", "voiceover", "subtitles", "video", "cover", "copyFile"],
+      "properties": {
+        "script": { "$ref": "#/definitions/artifact" },
+        "storyboard": { "$ref": "#/definitions/artifact" },
+        "voiceover": { "$ref": "#/definitions/artifact" },
+        "subtitles": { "$ref": "#/definitions/artifact" },
+        "video": { "$ref": "#/definitions/artifact" },
+        "cover": { "$ref": "#/definitions/artifact" },
+        "copyFile": { "$ref": "#/definitions/artifact" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "definitions": {
+    "artifact": {
+      "type": "object",
+      "required": ["path", "sha256", "sizeBytes"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "sizeBytes": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,14 @@
+{
+  "source": "post_list",
+  "queriedAt": "2026-11-02T01:30:00+08:00",
+  "targetAccountId": "demo-account@finder",
+  "items": [
+    {
+      "description": "示例标题\n示例钩子",
+      "effectiveTime": "2026-11-02 19:00:00",
+      "objectId": "export/example-object-id",
+      "status": 1,
+      "handleStatus": 2
+    }
+  ]
+}

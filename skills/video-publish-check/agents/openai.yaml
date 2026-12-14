@@ -1,0 +1,7 @@
+interface:
+  display_name: "短视频发布检查"
+  short_description: "只读核对单集内容、文件、状态和查重，只返回 PASS 或 FAIL。"
+  default_prompt: "使用 $video-publish-check 检查指定单集，结果只返回 PASS 或 FAIL。"
+
+policy:
+  allow_implicit_invocation: true

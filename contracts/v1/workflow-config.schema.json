@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://local.short-video/contracts/v1/workflow-config.schema.json",
+  "title": "Short Video Workflow Config",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "projectDir",
+    "managementRoot",
+    "allowedMediaRoots",
+    "platform",
+    "targetAccountId",
+    "platformScript",
+    "dedupeScript",
+    "dedupeScriptSha256",
+    "defaultScheduleTime"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "projectDir": { "type": "string", "minLength": 1 },
+    "managementRoot": { "type": "string", "minLength": 1 },
+    "allowedMediaRoots": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "platform": { "const": "wechat_channels" },
+    "targetAccountId": { "type": "string", "minLength": 1 },
+    "platformScript": { "type": "string", "minLength": 1 },
+    "dedupeScript": { "type": "string", "minLength": 1 },
+    "dedupeScriptSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "defaultScheduleTime": {
+      "type": "string",
+      "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+    },
+    "forbiddenScheduledTaskNames": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "forbiddenFileNames": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0",
+  "projectDir": "C:\\short-video-workflow\\project",
+  "managementRoot": "C:\\short-video-workflow\\project",
+  "allowedMediaRoots": [
+    "C:\\short-video-workflow\\media"
+  ],
+  "platform": "wechat_channels",
+  "targetAccountId": "demo-account@finder",
+  "platformScript": "C:\\short-video-workflow\\project\\scripts\\视频号助手平台定时发布.js",
+  "dedupeScript": "C:\\short-video-workflow\\project\\scripts\\查询视频状态.ps1",
+  "dedupeScriptSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "defaultScheduleTime": "19:00",
+  "forbiddenScheduledTaskNames": [
+    "视频号每日19点发布"
+  ],
+  "forbiddenFileNames": [
+    "发布.js",
+    "自动发布当天清单.ps1",
+    "视频号每日发布执行器.ps1"
+  ]
+}

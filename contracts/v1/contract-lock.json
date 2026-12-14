@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0",
+  "updatedAt": "2026-11-02T02:19:23.3370138+08:00",
+  "files": [
+    {
+      "path": "episode-state.schema.json",
+      "sha256": "e01cdebd82b96058d4ebc7e8bf5f03062af9e10ea0f9d0ce0bf5a303c59866a1"
+    },
+    {
+      "path": "platform-evidence.schema.json",
+      "sha256": "dfdf7010025fa7e475f98fc0a540404e48569598186665fb2ea42c080fc23468"
+    },
+    {
+      "path": "publish-check.schema.json",
+      "sha256": "81f2e1e10d0cd9d11ae6c7ab692e94ff617f0ce39e7903b1bdefff54e4d0df34"
+    },
+    {
+      "path": "publish-manifest.schema.json",
+      "sha256": "61113f5a2f0065ff13ab6cd65016bfc798aed144047b994a2bc9e99c8f38ec2d"
+    },
+    {
+      "path": "schedule-receipt.schema.json",
+      "sha256": "7de448dde56678fb92b21532cbc4b1e3f0b633e8c626f0aabad98b754531eac9"
+    },
+    {
+      "path": "task-card.schema.json",
+      "sha256": "05944305823876047a72e0b804a6df4d6536179bbd0ce5e18108cc173a91eabc"
+    },
+    {
+      "path": "technical-verification.schema.json",
+      "sha256": "0aa53faf1bcf306d29540f324b7761b9eabff47fe2f1419dae36fcb74ef3ab1d"
+    },
+    {
+      "path": "topic-record.schema.json",
+      "sha256": "b669519ab3a58aaa6d62bd730cd9d6e4fefe0c6748b87c45f0195aa8086dca26"
+    },
+    {
+      "path": "workflow-config.schema.json",
+      "sha256": "b21ea40a00a69fc15a6e425ac3fb69351b088112bfbf0ada34f8277bfe44febe"
+    }
+  ]
+}
